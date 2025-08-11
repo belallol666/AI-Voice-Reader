@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Reader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="voice-guide" id="voice-guide"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://sdmntprpolandcentral.oaiusercontent.com/files/00000000-48d0-620a-a8e5-9c21b868451e/raw?se=2025-08-11T08%3A00%3A07Z&sp=r&sv=2024-08-04&sr=b&scid=ee81a8d7-1745-59ad-babb-9122a0dd6e13&skoid=76024c37-11e2-4c92-aa07-7e519fbe2d0f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-10T23%3A23%3A31Z&ske=2025-08-11T23%3A23%3A31Z&sks=b&skv=2024-08-04&sig=tl8p5kzdMSUlxyisZLvrNRv1aahk/SkiLfQQ19PKxQs%3D" alt="شعار العين الذكية" class="logo">
+                <h1>
+                    <span class="app-name">AI Voice Reader</span>
+                    <span class="app-slogan">رفيقك الذكي للرؤية بالصوت</span>
+                </h1>
+            </div>
+        </header>
+        
+        <main>
+            <div class="features-grid">
+                <!-- بطاقة قراءة النصوص -->
+                <div class="feature-card" id="read-text-card" tabindex="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h2>قراءة النصوص</h2>
+                    <p>قراءة المستندات والأوراق والكتب</p>
+                </div>
+                
+                <!-- بطاقة التعرف على العملات -->
+                <div class="feature-card" id="currency-card" tabindex="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h2>التعرف على العملات</h2>
+                    <p>تمييز فئات الأوراق النقدية والعملات المعدنية</p>
+                </div>
+                
+                <!-- بطاقة وصف المشاهد -->
+                <div class="feature-card" id="scenes-card" tabindex="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h2>وصف المشاهد</h2>
+                    <p>وصف ما في الصور والمشاهد المحيطة</p>
+                </div>
+                
+                <!-- بطاقة التعرف على الألوان -->
+                <div class="feature-card" id="colors-card" tabindex="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h2>التعرف على الألوان</h2>
+                    <p>تمييز الألوان ووصفها صوتيًا</p>
+                </div>
+            </div>
+            
+            <!-- قسم الكاميرا (سيظهر عند اختيار ميزة) -->
+            <div class="camera-section" id="camera-section" style="display: none;">
+                <div class="camera-header">
+                    <h2 id="active-feature-title">قراءة النصوص</h2>
+                    <button id="back-btn" class="back-btn">
+                        <i class="fas fa-arrow-right"></i> رجوع
+                    </button>
+                </div>
+                
+                <div class="camera-view">
+                    <video id="video" width="600" height="400" autoplay muted></video>
+                    <canvas id="canvas" width="600" height="400"></canvas>
+                </div>
+                
+                <div class="camera-controls">
+                    <button id="capture-btn" class="big-btn">
+                        <i class="fas fa-camera"></i> التقاط
+                    </button>
+                    <button id="upload-btn" class="big-btn">
+                        <i class="fas fa-upload"></i> رفع صورة
+                    </button>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="result-section">
+                    <div id="text-result" contenteditable="true"></div>
+                    <div class="audio-controls">
+                        <button id="read-btn" class="action-btn">
+                            <i class="fas fa-volume-up"></i> قراءة
+                        </button>
+                        <button id="stop-btn" class="action-btn">
+                            <i class="fas fa-stop"></i> إيقاف
+                        </button>
+                        <button id="save-btn" class="action-btn">
+                            <i class="fas fa-save"></i> حفظ
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        <footer>
+            <button id="help-btn" class="help-btn" aria-label="تعليمات استخدام التطبيق">
+                <i class="fas fa-question-circle"></i> مساعدة
+            </button>
+            <p>تم التطوير لمساعدة المكفوفين - جميع الحقوق محفوظة &copy; 2025</p>
+        </footer>
+    </div>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
